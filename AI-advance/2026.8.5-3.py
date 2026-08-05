@@ -27,7 +27,7 @@ accept_socket, client_info = server_socket.accept()
 #     5.读取客户端上传的的(文件)数据
    
     # 5.1关联目的文件
-with open ('./data/my.txt','wb') as des_f:
+with open ('D:/cs/python-learning-note/AI-advance/data/my.txt','wb') as des_f:
     # 5.2循环读取数据
     while True:
             
@@ -38,7 +38,8 @@ with open ('./data/my.txt','wb') as des_f:
             break
         # 5.5把读取到的数据写入到目的文件中
         des_f.write(bys)
-
+# 6.发送给客户端提醒
+# accept_socket.send("文件上传成功".encode("utf-8"))
 
 #7.释放资源(解释：关闭连接)
 accept_socket.close()

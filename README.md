@@ -30,6 +30,7 @@
 
 > 每次改动的简洁记录（完整技术细节见 `docs/技术文档.md`）。在线地址：[https://jiangbei0921.github.io/git-cheatsheet/](https://jiangbei0921.github.io/git-cheatsheet/)（GitHub Pages，基于 `main` 分支自动部署，打开即可搜索）。
 
+- **2026-08-06** 依据 5 份 Git 速查表同步更新：补充 feature 分支约定、合并策略（--squash/--no-ff/--ff-only）、提交信息格式，以及 16 条命令的示例与缺失选项（branch/create/-D/--sort、commit -a、push --tags、log --stat/--author/--grep/--follow、diff HEAD/--cached、reset -- <file>、stash list/drop、restore --source 等）。保持 107 条 / 13 类。
 - **2026-08-04** 项目拆分为 linux-cheatsheet 与 git-cheatsheet 两个独立仓库；本仓库专注 Git 命令（107 条 / 13 类），Linux 命令已拆分至 linux-cheatsheet。
 - **2026-08-02** 全量新增「执行示例与输出解释」：107 条命令均附真实终端输出与逐行解读，详情页一键读懂参数与输出含义。
 - **2026-08-02** 修复失效服务商配置导致的崩溃，为 AI 面试加 90s 超时保护并修正高亮正则转义。

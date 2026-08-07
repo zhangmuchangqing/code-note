@@ -419,17 +419,25 @@ if __name__ == '__main__':
 
     
 CPU调度的策略
-    1.
-    2.
+    1.均分时间片
+    2.抢占式调度
 
 
 '''
 # 需求：创建多个线程，多次运行，观察结果
 # 导包
 import threading
-# 结束
+# 定义对线程的目标函数
+def print_info():
+    time.sleep(0.2)
+    current_thread = threading.current_thread()
+    print(f'打印线程的名字：{current_thread.name}')
 
-
+if __name__ == '__main__':
+    # 创建10个线程观察其运行效果
+    for i in range(10):
+        t = threading.Thread(target=print_info)
+        t.start()   
 
 
 

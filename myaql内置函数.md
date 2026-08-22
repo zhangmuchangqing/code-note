@@ -33,6 +33,7 @@
      case when [value]then [result] else [result] end：如果value（范围）为true，返回result，否则返回default默认值
      case[expr] when [value]then [result] else [result] end 如果expr的值等于value，返回result，否则返回default默认值
     语法  ：select 函数(参数)   
-    
+
+
 
 

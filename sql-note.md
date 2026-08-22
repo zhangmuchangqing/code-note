@@ -14,13 +14,13 @@ DDL
     查询所有数据库：show databases;
     查询当前数据库：select database();
 
-    创建数据库：create database [if not exists] 数据库名[default charset 字符集]【collate 字符集排序规则】;    字符集默认值：utf8mb4  字符集排序规则默认值：utf8mb4_unicode_ci
+    创建数据库：create database [if not exists] 数据库名[default charset 字符集][collate 字符集排序规则];    字符集默认值：utf8mb4  字符集排序规则默认值：utf8mb4_unicode_ci
     删除数据库：drop database [if exists] 数据库名;
     使用数据库：use 数据库名;
 
     查询当前数据库所有表 ：show tables;
     查询表结构：desc 表名;
-    查询指定表的建表语句：show create table 表名;
+    查询指定表的建表语句：show create table 表名;(查看mysql语言)
 
     表的创建
     create table [if not exists] 表名(
@@ -38,7 +38,7 @@ DDL
         ![alt text](image.png)
             年龄
                 tinyint unsigned 无符号整数，范围0-255，占用1字节
-                tinyint signed 有符号整数，范围-32768-32760，占用1字节
+                tinyint signed 有符号整数，范围-128-127，占用1字节
         字符串类型
         ![alt text](image-1.png)
             char 定长字符串 （不管多少字符串都占用设定的长度，未占用的字符用空格补位）----性能好
@@ -72,7 +72,7 @@ DML：数据操作语言  对数据库中表的数据记录进行增删改操作
                 insert into 表名 values(值1,值2,值3,...);
         批量添加数据
                 insert into 表名(字段1,字段2,字段3,...) values(值1,值2,值3,...),(值1,值2,值3,...),(值1,值2,值3,...);
-                insert into 表名values(值1,值2,值3,...),(值1,值2,值3,...),(值1,值2,值3,...);
+                insert into 表名values(值1,值2,值3,...),(值1,值2,值3,...),(值1,值2,值3,...);（按顺序插入）
         注意：
             插入数据时，指定的字段顺序需要与值的顺序一致
             字符串和日期型数据应该包含在引号中
@@ -107,7 +107,7 @@ DQL：数据查询语言  对数据库中表的数据记录进行查询操作
                     < 小于
                     >=大于等于
                     <= 小于等于
-                    between...and... 在某个范围之间的值（含最大值和最小值）between之后为最小值，and之后为最大值
+                    between...and... 在某个范围之间的值（含最小值和最大值）between之后为最小值，and之后为最大值
                     in（） 在in之后的列表中的值，多选一
                     like 模糊查询 （_匹配单个字符，%匹配多个任意字符，[ ]匹配方括号中的任意字符，[^ ]匹配任意字符）
                     is null  空值
@@ -146,7 +146,7 @@ DQL：数据查询语言  对数据库中表的数据记录进行查询操作
         1.语法（）
             select 字段列表 from 表名 limit 起始索引,查询记录数;
             注意：
-                起始索引从0开始，起始索引=（查询索引-1）*每页显示记录数
+                起始索引从0开始，起始索引=（查询索引（页码）-1）*每页显示记录数
                 分页查询是数据库的方言，不同数据库有不同的实现，mysql中是limit
                 如果查询的是第一页数据，起始索引可以省略，直接简写为limit 查询记录数
   

@@ -111,6 +111,9 @@ main函数
 '''
 
 # 自定义singlenode类 表示 节点类
+from anyio import current_effective_deadline
+
+
 class singlenode:
     def __init__(self,item):
         self.item = item     # 数值域（元素域）
@@ -120,19 +123,113 @@ class singlylinkedlist:
     def __init__(self,node=None):
         self.head = node     # 链表头节点
     def is_empty(self):
-        pass
+    #   思路：判断头结点是否为NONE,如果为none，则链表为空
+    # # 写法一
+    #     if self.head == None:
+    #         return True
+    #     else:
+    #         return False
+    # 写法二  三元表达式
+        # return True if self.head is None else False
+    # 写法三
+        return self.head is None
+       
     
     def length(self):
-        pass    
+        #3.1创建游标，游标指向头结点
+        cur = self.head
+        #3.2创建计数器，记录节点个数
+        count = 0
+        #3.3遍历链表，直到游标指向none
+        while cur is not None:
+            count += 1
+            cur = cur.next
+        return count
+    # 遍历链表
     def travel(self):
-        pass
-    def delete(self,item):
-        pass
+        cur = self.head
+        while cur is not None:
+            print(f"数值域{cur.item}")
+            cur = cur.next
+
+
+# 在头结点插入元素
+    def add1(self,item):
+        # 设置新节点
+        new_node = singlenode(item)
+        # 新节点地址域指向头结点
+        new_node.next = self.head
+        # 头结点指向新节点
+        self.head = new_node
+#在尾结点插入元素
+    def add2(self,item):
+        # 封装新节点
+        new_node = singlenode(item)
+        # 判断列表是否为空
+        if self.is_empty():
+            self.head = new_node
+        else:
+            # 遍历链表，直到尾结点
+            cur = self.head
+            while cur.next is not None:
+                cur = cur.next
+            # 尾结点指向新节点
+            cur.next = new_node
+# 在指定位置插入元素
+    def add3(self,item,pos):
+        # 判断位置是否有效
+        if pos <= 0:
+            # 插入头头结点
+            self.add1(item)
+            
+        elif pos >= self.length():
+            # 插入尾结点
+            self.add2(item)
+        else:
+            # 插入指定位置，需找到插入位置前的节点
+            cur = self.head
+        #    定义变量
+            count = 0
+            # 遍历链表，直到找到插入位置前的节点
+            while count < pos - 1:
+                cur = cur.next
+                count += 1
+            # 封装新节点
+            new_node = singlenode(item)
+            # 设置新节点的地址域指向插入位置前的节点的后续节点    设置新节点后面的
+            new_node.next = cur.next    
+            # 插入位置前的节点指向新节点       设置新节点前面的
+            cur.next = new_node
+# 删除指定元素
+    def remove(self,item):
+    # 创建游标（表示头结点），默认从头节点开始
+        cur = self.head
+        # 定义变量，记录要删除节点的  前驱节点
+        pre = None
+        # 遍历链表，直到找到要删除的节点
+        while cur is not None:
+            if cur.item == item:
+                if cur == self.head:
+                  # 删除头结点
+                  self.head = cur.next
+                else:
+                    pre.next = cur.next
+                    cur = None  #删除节点断开连接
+                return 
+            else:
+                # 走到这里说明当前的节点不是要删除的节点，就：游标后移，变量代替当前节点
+                pre = cur
+                cur = cur.next
+# 查找节点
     def search(self,item):
-        pass
-    def display(self):
-
-
+        # 创建游标（表示当前节点）
+        cur = self.head
+        # 遍历链表，直到找到要查找的节点
+        while cur is not None:
+            if cur.item == item:
+                return True
+            cur = cur.next
+        return False
 
 
 

@@ -4,3 +4,6 @@ temp/*
 storage/*
 .idea
 venv/
+env/
+__pycache__/
+*.pyc

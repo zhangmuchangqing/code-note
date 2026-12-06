@@ -56,8 +56,8 @@ class AccountOAuth(db.Model):
     __tablename__ = "account_oauth"
     __table_args__ = (
         PrimaryKeyConstraint("id", name="pk_account_oauth_id"),
-        UniqueConstraint("account_id", "provider"),
-        UniqueConstraint("provider", "openid"),
+        UniqueConstraint("account_id", "provider.yaml"),
+        UniqueConstraint("provider.yaml", "openid"),
         Index("idx_account_oauth_account_id", "account_id"),
     )
 

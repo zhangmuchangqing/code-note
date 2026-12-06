@@ -4,4 +4,4 @@ temp/*
 storage/*
 .idea/*
 
-env/*
+venv/*

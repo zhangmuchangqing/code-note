@@ -1,0 +1,7 @@
+name: duckduckgo_search
+description: 一个注重隐私的搜索引擎
+icon: icon.svg
+background: "#FFFFFF"
+category: 网络搜索
+label: DuckDuckGo搜索
+params: []

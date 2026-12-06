@@ -1,0 +1,4 @@
+name: gaode_weather
+label: 高德天气查询
+description: 一个用于查询天气的工具
+params: []

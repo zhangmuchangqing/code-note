@@ -1,10 +1,13 @@
-#！user/bin/env python
+#！user/bin/venv python
 #-*- coding :utf-8  -*-
 """
 @Time   :2026/9/10  15:14
 @Author : 2185428966@qq.com
 @File   : app.py
 """
+import os
+from pathlib import Path
+
 import dotenv
 from injector import Injector
 from internal.router import Router
@@ -16,7 +19,8 @@ from pkg.sqlalchemy import SQLAlchemy
 from .module import ExtensionModule
 
 #将env加载到环境变量中
-dotenv.load_dotenv()
+_env_path = Path(__file__).parent.parent.parent / '.env'
+dotenv.load_dotenv(_env_path)
 
 conf = Config()
 

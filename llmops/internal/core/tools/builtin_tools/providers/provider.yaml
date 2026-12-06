@@ -1,0 +1,49 @@
+- name: google
+  label: Google
+  description: 谷歌服务提供商，涵盖谷歌搜索等工具
+  icon: icon.svg
+  background: "#E5E7EB"
+  category: search
+  created_at: 1111111111
+- name: time
+  label: 时间
+  description: 一个用于获取当前时间的工具
+  icon: icon.svg
+  background: "#E5E7EB"
+  category: tool
+  created_at: 1111111111
+- name: duckduckgo
+  label: DuckDuckGo
+  description: 一个用于搜索的工具
+  icon: icon.svg
+  background: "#FFFFFF"
+  category: search
+  created_at: 1111111111
+- name: dalle
+  label: DALLE
+  description: 一个用于生成图片的工具
+  icon: icon.png
+  background: "#E5E7EB"
+  category: image
+  created_at: 1111111111
+- name: gaode
+  label: 高德地图
+  description: 一个用于地图搜索的工具
+  icon: icon.png
+  background: "#E5E7EB"
+  category: tool
+  created_at: 1111111111
+- name: wikipedia
+  label: 维基百科
+  description: 一个用于搜索维基百科的工具
+  icon: icon.svg
+  background: "#FFFFFF"
+  category: other
+  created_at: 1111111111
+
+
+
+
+
+
+

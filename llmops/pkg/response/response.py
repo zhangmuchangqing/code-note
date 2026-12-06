@@ -1,4 +1,4 @@
-#！user/bin/env python
+#！user/bin/venv python
 #-*- coding :utf-8  -*-
 """
 @Time   :2026/9/12  14:21
@@ -22,6 +22,9 @@ class Response:
     data: Any = field(default_factory = dict)
 def json(data:Response= None) :
     """基础的响应接口"""
+
+    # 添加跨域响应头
+
     return jsonify(data),200
 
 def success_json(data:Any = None) :

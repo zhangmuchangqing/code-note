@@ -1,0 +1,7 @@
+# 环境变量文件
+.env
+temp/*
+storage/*
+.idea/*
+
+env/*
